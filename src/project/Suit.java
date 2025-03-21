@@ -6,7 +6,7 @@ package project;
 
 /**
  *
- * @author haspinderkaur March 21, 2024
+ * @author haspinderkaur March 21, 2025
  */
 public enum Suit {
     HEARTS, DIAMONDS, CLUBS, SPADES
