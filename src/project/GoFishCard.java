@@ -9,25 +9,27 @@ package project;
  * @author haspinderkaur - Feb 08, 2025
  */
 public class GoFishCard extends Card {
-    private String rank;
-    private String suit;
+    private Rank rank;  // Use Rank enum
+    private Suit suit;  // Use Suit enum
 
-    public GoFishCard(String rank, String suit) {
+
+    public GoFishCard(Rank rank, Suit suit) {
         this.rank = rank;
         this.suit = suit;
     }
 
-    public String getRank() {
+    public Rank getRank() {
         return rank;
     }
 
-    public String getSuit() {
+    public Suit getSuit() {
         return suit;
     }
 
     @Override
     public String toString() {
-        return rank + " of " + suit;
+        return rank + " of " + suit;  // Automatically calls toString() of enums
     }
+
     
 }
