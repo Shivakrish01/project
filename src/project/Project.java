@@ -4,30 +4,37 @@
  */
 package project;
 
-import java.util.ArrayList;
+import java.util.*;
 /**
  *
  * @author haspinderkaur - Feb 08, 2025
+ * @modifier: Haspinder Kaur
  */
 public class Project {
 
     public static void main(String[] args) {
-        //Create a Go Fish game
-        
-       GoFishGame goFishGame = new GoFishGame("Go Fish Game");
-       
-       // Create players
-        GoFishPlayer player1 = new GoFishPlayer("Player 1");
-        GoFishPlayer player2 = new GoFishPlayer("Player 2");
+        Scanner scanner = new Scanner(System.in);
+        GoFishGame goFishGame = new GoFishGame("Go Fish Game", scanner);
 
-        // Add players to the game
         ArrayList<Player> players = new ArrayList<>();
-        players.add(player1);
-        players.add(player2);
-        goFishGame.setPlayers(players);
 
-        // Start the game
+        System.out.println("\nPlayer 1");
+        String username1 = Authentication.loginOrRegister(scanner);
+        players.add(new GoFishPlayer(username1));
+
+        System.out.print("Do you want to add another player? (yes/no): ");
+        String response = scanner.nextLine().trim().toLowerCase();
+
+        if (response.equals("yes")) {
+            System.out.println("\nPlayer 2");
+            String username2 = Authentication.loginOrRegister(scanner);
+            players.add(new GoFishPlayer(username2));
+        } else {
+            players.add(new GoFishPlayer("System"));
+            System.out.println("A system player has been added to play against you.");
+        }
+
+        goFishGame.setPlayers(players);
         goFishGame.play();
     }
-    
 }
