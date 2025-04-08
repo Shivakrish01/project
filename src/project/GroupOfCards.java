@@ -4,14 +4,14 @@
  */
 package project;
 
-import java.util.ArrayList;
+import java.util.*;
 /**
  *
  * @author haspinderkaur - Feb 08, 2025
  */
 public class GroupOfCards {
     private ArrayList<Card> cards;
-    
+
     public GroupOfCards(int size) {
         cards = new ArrayList<>(size);
     }
@@ -25,7 +25,13 @@ public class GroupOfCards {
     }
 
     public void shuffle() {
-        // To be implemented
+        Collections.shuffle(cards);
     }
-    
+
+    public Card drawCard() {
+        if (!cards.isEmpty()) {
+            return cards.remove(0);
+        }
+        return null;
+    }
 }
